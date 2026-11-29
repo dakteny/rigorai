@@ -38,12 +38,13 @@ jobs:
         run: npm install
 
       - name: Build Lovable project
-        run: npm run build
+        run: npx vite build --config vite.config.github.ts
 
       - name: Upload build files
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: dist/client
+
 
   deploy:
     environment:
